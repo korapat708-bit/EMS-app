@@ -58,7 +58,10 @@ button{font:inherit;border-radius:10px;border:1.5px solid var(--line);background
 #save{position:fixed;left:12px;right:12px;bottom:12px;background:linear-gradient(135deg,#e5173f,#b00c3a);border:0;color:#fff;font:600 17px Prompt,sans-serif;min-height:54px;box-shadow:0 4px 12px rgba(229,23,63,.4)}
 #save:disabled{opacity:.5}
 #msg{position:fixed;left:16px;right:16px;bottom:78px;padding:10px 14px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:14px;display:none;z-index:5}
-#golin{position:fixed;inset:0;z-index:99;background:var(--bg);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}#golin h2{font:700 20px Prompt,sans-serif;margin:18px 0 6px}#golin p{color:var(--mute);margin:0 0 20px;line-height:1.6}#golin a{display:inline-block;background:#06c755;color:#fff;font:600 17px Prompt,sans-serif;padding:14px 36px;border-radius:999px;text-decoration:none}#golin a.alt{display:block;background:none;color:var(--blue);font:500 14px "Noto Sans Thai",sans-serif;padding:14px 0 0}#golin small{display:block;margin-top:14px;color:var(--mute)}
+#golin{position:fixed;inset:0;z-index:99;background:var(--bg);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}#golin h2{font:700 20px Prompt,sans-serif;margin:18px 0 6px}#golin p{color:var(--mute);margin:0 0 20px;line-height:1.6}#golin a{display:inline-block;background:#06c755;color:#fff;font:600 17px Prompt,sans-serif;padding:14px 36px;border-radius:999px;text-decoration:none}#golin a.alt{display:block;background:none;color:var(--blue);font:500 14px "Noto Sans Thai",sans-serif;padding:14px 0 0}#golin button.lg{display:block;width:100%;max-width:320px;margin:0 auto;background:#06c755;border-color:#06c755;color:#fff;font:600 17px Prompt,sans-serif;border-radius:999px;min-height:52px}#golin .pin{display:block;width:100%;max-width:220px;margin:8px auto;text-align:center;font:700 30px/1 ui-monospace,monospace;letter-spacing:10px;padding:10px}#golin button.ok{display:block;width:100%;max-width:220px;margin:0 auto;background:var(--red);border-color:var(--red);color:#fff;font-weight:700}#golin .or{margin:20px 0 4px;font-size:13px}#golin .st{min-height:20px;font-size:13.5px;margin:8px 0 0}#golin .card0{max-width:360px;width:100%}
+#keytoast{position:fixed;left:12px;right:12px;top:12px;z-index:120;background:var(--ok);color:#fff;border-radius:12px;padding:12px 14px;font-size:14px;white-space:pre-line;box-shadow:0 6px 18px #0004}
+#pairout .pc{font:800 36px/1 ui-monospace,monospace;letter-spacing:8px;text-align:center;margin:10px 0 4px}
+#golin small{display:block;margin-top:14px;color:var(--mute)}
 #ov{position:fixed;inset:0;z-index:26;background:rgba(10,18,30,.92);overflow:auto;display:none;padding:14px 12px 24px;text-align:center}
 #ov .tip{color:#fff;font-size:14px;margin:0 0 10px}
 #ov img{width:100%;max-width:520px;border-radius:10px;display:none;margin:0 auto}
@@ -159,7 +162,7 @@ button{font:inherit;border-radius:10px;border:1.5px solid var(--line);background
 </style>
 </head>
 <body>
-<header><h1>แบบบันทึกการออกปฏิบัติการ</h1><p>ทีม EMS CHA-AM · Prototype 1.42 (ทดลองถ่ายบัตร)<span id="envtag"></span></p><p style="margin:8px 0 0"><button type="button" id="smopen" style="min-height:38px;padding:4px 14px;border-radius:999px;font-size:14px;font-weight:600;color:#a80b38;background:#fff;border-color:#fff">📊 สรุปเคส</button> <button type="button" id="rcopen" style="min-height:38px;padding:4px 14px;border-radius:999px;font-size:14px;font-weight:600;color:#a80b38;background:#fff;border-color:#fff">🖼 รูปสรุปเคสล่าสุด</button></p>
+<header><h1>แบบบันทึกการออกปฏิบัติการ</h1><p>ทีม EMS CHA-AM · Prototype 1.44 (ทดลองถ่ายบัตร)<span id="envtag"></span></p><p style="margin:8px 0 0"><button type="button" id="smopen" style="min-height:38px;padding:4px 14px;border-radius:999px;font-size:14px;font-weight:600;color:#a80b38;background:#fff;border-color:#fff">📊 สรุปเคส</button> <button type="button" id="rcopen" style="min-height:38px;padding:4px 14px;border-radius:999px;font-size:14px;font-weight:600;color:#a80b38;background:#fff;border-color:#fff">🖼 รูปสรุปเคสล่าสุด</button></p>
 <p id="hdst" style="margin:6px 0 0;font-size:13px;cursor:pointer;opacity:.95">Sheet: กำลังตรวจ... (แตะเพื่อดูรายละเอียด)</p></header>
 <div id="msg"></div>
 <div id="cfgwarn" style="display:none;background:#e5173f;color:#fff;padding:10px 14px;font-size:14px"></div>
@@ -231,6 +234,13 @@ button{font:inherit;border-radius:10px;border:1.5px solid var(--line);background
   <h2>สถานะการเชื่อมต่อ Sheet</h2>
   <p id="shst" style="white-space:pre-line;font-size:14px;margin:4px 0 8px;color:var(--mute)">ยังไม่ได้ตรวจ</p>
   <div class="g2"><button type="button" id="shchk" style="color:var(--teal);border-color:var(--teal);background:transparent;font-weight:600">🔌 เช็คการเชื่อมต่อ</button><button type="button" id="shwrite" style="background:transparent">🧪 ทดสอบบันทึกจริง</button></div>
+  <div id="keybox" style="margin:14px 0 0;padding:12px;border-radius:12px;background:var(--in)">
+    <b style="font-size:15px">🔑 เครื่องนี้</b>
+    <p id="keyst" style="white-space:pre-line;font-size:14px;margin:6px 0 8px;color:var(--mute)">กำลังตรวจ...</p>
+    <button type="button" id="pairbtn" style="width:100%;color:var(--blue);border-color:var(--blue);background:transparent;font-weight:600">📲 สร้างรหัสจับคู่ให้ไอคอนแอป</button>
+    <div id="pairout" hidden></div>
+    <p style="margin:8px 0 0;font-size:12px;color:var(--mute)">ใช้เมื่อเปิดแอปจากไอคอนหน้าจอโฮม/เบราว์เซอร์ แล้วไม่อยากล็อกอิน LINE (โดยเฉพาะ iPhone) · รหัสใช้ได้ 10 นาที ครั้งเดียว · ใช้รหัสของตัวเองเท่านั้น</p>
+  </div>
   <p style="margin:8px 0 0;font-size:12px;color:var(--mute)">เช็คการเชื่อมต่อ = อ่านสถานะอย่างเดียว ไม่แก้ข้อมูล · ทดสอบบันทึกจริง = เพิ่มแถวทดสอบ 1 แถวลงใน Sheet แล้วลบทิ้งทันที (ต้องเปิดจากลิงก์ LIFF ในแอป LINE)</p>
 </section>
 
@@ -292,7 +302,7 @@ button{font:inherit;border-radius:10px;border:1.5px solid var(--line);background
 <script>
 /* ============ ✏️ จุดที่ต้องแก้ (3 ที่) ============ */
 const LIFF_ID = "2012018268-3LN2vNKu";                              // 1) LIFF ID จาก LINE Developers
-const GAS_URL = "https://script.google.com/macros/s/AKfycbzXPoWJMuLq5xaNkC-N0KlgU0BBUU3gO7tc5jcMN6LM6vacG2u9Ogh3uoXefZfsQhoR/exec";     // 2) Web app URL จาก Apps Script
+const GAS_URL = "https://script.google.com/macros/s/AKfycbweIqTp23veg6Q7uXgEruZ8rhzN2IocghPQXjLx8XOUGCFPl1Z9RB6LWoBV2Dlx_sHr/exec";     // 2) Web app URL จาก Apps Script
 const UNIT    = "EMS CHA-AM";                                       // 3) ชื่อหน่วย
 /* ================================================= */
 
@@ -501,15 +511,133 @@ function fetchLists() {   // อ่านแบบ JSONP (ไม่ติดข�
 /* โทเคน LINE: เปิดจากไอคอนหน้าจอโฮม (นอก LINE) โทเคนจะหมดอายุเป็นระยะ → เก็บร่างแล้วล็อกอินใหม่อัตโนมัติ */
 let liffReady = false, relogging = false;
 const inLine = () => { try { return liff.isInClient(); } catch (e) { return true; } };
-function getTok() {
-  let t = "";
+function peekTok() {   // โทเคน LINE ที่ยังไม่หมดอายุ (ไม่ทำอะไรต่อ)
   try {
-    t = liff.getIDToken() || "";
-    const d = t && liff.getDecodedIDToken();
-    if (d && d.exp && d.exp * 1000 < Date.now() + 120000) t = "";   // หมดอายุ / เหลือไม่ถึง 2 นาที
-  } catch (e) { t = ""; }
-  if (!t && liffReady && !inLine()) relogin();
+    const t = liff.getIDToken() || "", d = t && liff.getDecodedIDToken();
+    return d && d.exp && d.exp * 1000 < Date.now() + 120000 ? "" : t;   // หมดอายุ / เหลือไม่ถึง 2 นาที
+  } catch (e) { return ""; }
+}
+function getTok() {
+  const t = peekTok();
+  if (!t && liffReady && !keyOk()) { if (inLine()) relaunch(); else showReg(); }
   return t;
+}
+/* ===== กุญแจเครื่อง: ลงทะเบียนครั้งเดียว ไม่ต้องต่ออายุทุก 1 ชม. · หมดอายุเมื่อไม่ได้ใช้ 90 วัน ===== */
+const KK = "ems_key";
+let KEY = LS.get(KK, null);   // {k, exp, name, last}
+const todayIso = () => new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10);
+const keyOk = () => !!(KEY && KEY.k && (!KEY.exp || KEY.exp >= todayIso()));
+function keySet(v) { KEY = v; LS.set(KK, v); keyRender(); }
+function keyDrop() { KEY = null; LS.del(KK); keyRender(); }
+function authQ() { if (keyOk()) return "k=" + encodeURIComponent(KEY.k); const t = getTok(); return t ? "t=" + encodeURIComponent(t) : ""; }
+function authB() { if (keyOk()) return {key: KEY.k}; const t = getTok(); return t ? {idToken: t} : null; }
+function authBad() { if (keyOk()) { keyDrop(); keyBoot(); } }   // เซิร์ฟเวอร์ไม่รับกุญแจ (ถูกยกเลิก/หมดอายุ) → ตรวจใหม่
+const devName = () => `${inLine() ? "LINE" : (window.matchMedia && matchMedia("(display-mode: standalone)").matches) ? "ไอคอนแอป" : "เบราว์เซอร์"} · ${IOS ? "iPhone" : ANDROID ? "Android" : "PC"}`;
+const daysLeft = iso => Math.round((Date.parse(iso + "T00:00:00Z") - Date.parse(todayIso() + "T00:00:00Z")) / 864e5);
+function keyToast(t, warn) {
+  let e = $("keytoast"); if (!e) { e = document.createElement("div"); e.id = "keytoast"; document.body.appendChild(e); }
+  e.textContent = t; e.style.background = warn ? "#9a6200" : "var(--ok)"; e.hidden = false;
+  clearTimeout(e._t); e._t = setTimeout(() => e.hidden = true, 6000);
+}
+function keyRender() {
+  const e = $("keyst"); if (!e) return;
+  if (!keyOk()) { e.textContent = "ยังไม่ได้ลงทะเบียน (ใช้การล็อกอิน LINE ชั่วคราวแทน)"; e.style.color = "var(--mute)"; return; }
+  const n = KEY.exp ? daysLeft(KEY.exp) : null;
+  e.textContent = [`✓ ลงทะเบียนแล้ว${KEY.name ? " · ชื่อ LINE: " + KEY.name : ""}`, KEY.exp ? `หมดอายุ ${thDay(KEY.exp)} (อีก ${n} วัน · ใช้งานแล้วเลื่อนออกไปเอง)` : "", KEY.last ? `ใช้ล่าสุด ${KEY.last}` : "", `เปิดจาก: ${devName()}`].filter(Boolean).join("\n");
+  e.style.color = n !== null && n <= 7 ? "var(--amber)" : "var(--ok)";
+}
+async function keyIssue(toast) {   // ใช้โทเคน LINE ที่ยังไม่หมดอายุ แลกเป็นกุญแจเครื่อง
+  const t = peekTok(); if (!t) return false;
+  try {
+    const r = await fetchJsonp(`action=key_issue&t=${encodeURIComponent(t)}&dev=${encodeURIComponent(devName())}` + (KEY && KEY.k ? "&k=" + encodeURIComponent(KEY.k) : ""), 20000);
+    if (r && r.ok && r.key) {
+      keySet({k: r.key, exp: r.exp, name: r.name, last: r.last}); hideReg();
+      if (toast && !r.same) keyToast(`🔑 ลงทะเบียนเครื่องนี้แล้ว\nใช้ได้ถึง ${thDay(r.exp)} · ใช้งานอยู่เรื่อย ๆ ระบบต่ออายุให้เอง`);
+      return true;
+    }
+  } catch (e) {}
+  return false;   // Code.gs รุ่นเก่า / เน็ตมีปัญหา → ใช้โทเคน LINE แบบเดิมไปก่อน
+}
+async function keyBoot() {   // ตอนเปิดแอป: ตรวจกุญแจ (และเลื่อนวันหมดอายุ) · ไม่มีกุญแจ → ใน LINE ออกให้เอง / นอก LINE ให้ลงทะเบียน
+  if (KEY && KEY.k) {
+    try {
+      const r = await fetchJsonp("action=key_info&k=" + encodeURIComponent(KEY.k), 15000);
+      if (r && r.ok) { keySet(Object.assign({}, KEY, {exp: r.exp, name: r.name, last: r.last})); if (daysLeft(r.exp) <= 7) keyToast(`⏳ กุญแจเครื่องนี้จะหมดอายุใน ${daysLeft(r.exp)} วัน\nเปิดผ่าน LINE 1 ครั้งเพื่อต่ออายุ`, 1); return; }
+      if (r && r.error === "revoked") { keyDrop(); return showReg({revoked: true}); }
+      if (r && /unknown|expired/.test(r.error)) keyDrop(); else return;
+    } catch (e) { return; }   // ออฟไลน์ / Code.gs รุ่นเก่า: ใช้ค่าที่มีไปก่อน
+  }
+  if (inLine()) await keyIssue(true);
+  else if (!peekTok()) showReg();
+  else await keyIssue(true);
+}
+/* หน้าลงทะเบียน (นอก LINE ยังไม่มีกุญแจ / ถูกยกเลิก) */
+function showReg(o) {
+  o = o || {};
+  if ($("golin")) return;
+  const lineBtn = inLine() ? "ลงทะเบียนใหม่ด้วย LINE" : "เข้าสู่ระบบด้วย LINE";
+  const g = document.createElement("div"); g.id = "golin";
+  g.innerHTML = `<div class="card0"><img src="icon-192.png" alt="" width="84" height="84" style="border-radius:20px;box-shadow:0 4px 14px #0002">
+    <h2>${o.revoked ? "🔒 เครื่องนี้ถูกยกเลิกสิทธิ์" : "ลงทะเบียนเครื่องนี้"}</h2>
+    <p style="margin:0 0 16px">${o.revoked ? "ผู้ดูแลยกเลิกเครื่องนี้ในแท็บ “อุปกรณ์” · ข้อมูลที่กรอกยังเก็บอยู่ในเครื่อง" : "ทำครั้งเดียว · ใช้งานต่อได้เรื่อย ๆ<br>(ไม่ได้ใช้ติดกัน 90 วันจึงต้องทำใหม่)"}</p>
+    <button type="button" class="lg" id="reglogin">${lineBtn}</button>
+    ${inLine() ? "" : `<p class="or">— หรือ ใส่รหัสจับคู่ 6 หลัก —</p>
+    <input class="pin" id="regpin" inputmode="numeric" maxlength="7" autocomplete="one-time-code" placeholder="••••••">
+    <button type="button" class="ok" id="regok">ยืนยันรหัส</button>
+    <p class="st" id="regst"></p>
+    <small style="text-align:left">ขอรหัส: เปิดฟอร์มในแอป LINE → แตะ “Sheet: ...” ที่หัวแอป → 📲 สร้างรหัสจับคู่${IOS ? "<br>iPhone: แนะนำใช้รหัสจับคู่ (ล็อกอิน LINE บนเว็บของ iPhone มักเด้งออกไป Safari)" : ""}</small>
+    <a class="alt" href="${ANDROID ? AND_INTENT : "https://liff.line.me/" + LIFF_ID}">หรือ เปิดในแอป LINE แทน</a>`}</div>`;
+  document.body.appendChild(g); document.body.style.overflow = "hidden";
+  $("reglogin").addEventListener("click", async () => {
+    if (inLine()) { if (!(await keyIssue(true))) relaunch(); return; }
+    relogin();
+  });
+  if (!inLine()) {
+    const go = async () => {
+      const code = $("regpin").value.replace(/\D/g, ""), st = $("regst");
+      if (code.length !== 6) { st.textContent = "ใส่รหัสให้ครบ 6 หลัก"; st.style.color = "var(--red)"; return; }
+      st.textContent = "กำลังตรวจรหัส..."; st.style.color = "var(--mute)"; $("regok").disabled = true;
+      try {
+        const r = await fetchJsonp(`action=pair_use&code=${code}&dev=${encodeURIComponent(devName())}`, 20000);
+        if (r && r.ok && r.key) { keySet({k: r.key, exp: r.exp, name: r.name, last: r.last}); hideReg(); keyToast(`🔑 จับคู่สำเร็จ ลงทะเบียนเครื่องนี้แล้ว\nใช้ได้ถึง ${thDay(r.exp)}`); liffReady = true; syncLists(); return; }
+        st.textContent = r && r.error === "locked" ? "ใส่รหัสผิดหลายครั้ง รอ 10 นาทีแล้วลองใหม่" : "รหัสไม่ถูกต้อง หรือหมดอายุแล้ว (รหัสใช้ได้ 10 นาที ครั้งเดียว)";
+      } catch (e) { st.textContent = "เชื่อมต่อไม่ได้ (เน็ต หรือ Code.gs ยังไม่ใช่รุ่น 1.21)"; }
+      st.style.color = "var(--red)"; $("regok").disabled = false;
+    };
+    $("regok").addEventListener("click", go);
+    $("regpin").addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+  }
+}
+function hideReg() { const g = $("golin"); if (g) g.remove(); document.body.style.overflow = ""; }
+let pairT;
+async function pairNew() {
+  const out = $("pairout"), q = authQ(); out.hidden = false;
+  if (!q) { out.innerHTML = `<p style="color:var(--red);font-size:13.5px">ต้องเปิดฟอร์มจากแอป LINE หรือเครื่องที่ลงทะเบียนแล้ว</p>`; return; }
+  out.innerHTML = `<p style="font-size:13.5px;color:var(--mute)">กำลังสร้างรหัส...</p>`;
+  try {
+    const r = await fetchJsonp(`action=pair_new&${q}`, 20000);
+    if (!r || !r.ok) { if (r && r.error === "unauthorized") authBad(); out.innerHTML = `<p style="color:var(--red);font-size:13.5px">สร้างรหัสไม่สำเร็จ${r && r.error ? " (" + esc(r.error) + ")" : ""}</p>`; return; }
+    const end = Date.now() + (r.ttl || 600) * 1000;
+    out.innerHTML = `<div class="pc">${r.code.slice(0, 3)} ${r.code.slice(3)}</div><p id="pairttl" style="text-align:center;font-size:12.5px;color:var(--mute);margin:0 0 8px"></p><button type="button" id="paircp" style="width:100%">📋 คัดลอกรหัส</button>`;
+    $("paircp").addEventListener("click", async () => { try { await navigator.clipboard.writeText(r.code); $("paircp").textContent = "✓ คัดลอกแล้ว"; } catch (e) { $("paircp").textContent = "คัดลอกไม่ได้ จดรหัสไว้แทน"; } });
+    clearInterval(pairT);
+    const tick = () => { const s = Math.max(0, Math.round((end - Date.now()) / 1000)); const el = $("pairttl"); if (!el) return clearInterval(pairT); el.textContent = s ? `ใช้ได้อีก ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")} นาที · ใช้ได้ครั้งเดียว` : "รหัสหมดอายุแล้ว กดสร้างใหม่"; if (!s) clearInterval(pairT); };
+    tick(); pairT = setInterval(tick, 1000);
+  } catch (e) { out.innerHTML = `<p style="color:var(--red);font-size:13.5px">เชื่อมต่อไม่ได้ (เน็ต หรือ Code.gs ยังไม่ใช่รุ่น 1.21)</p>`; }
+}
+/* ใน LINE: เปิดแอปค้างไว้นานเกิน 1 ชม. โทเคนหมดอายุ → เก็บร่าง แล้วให้ LINE เปิดฟอร์มใหม่ (ได้โทเคนใหม่ ไม่ต้องล็อกอิน) */
+function relaunch() {
+  if (relogging) return;
+  const last = +LS.get("ems_relaunch", 0) || 0;
+  if (Date.now() - last < 90000) {   // เพิ่งเปิดใหม่ไปแล้วยังหมดอายุ → ไม่วนซ้ำ
+    msg("การเชื่อมต่อ LINE หมดอายุ · ปิดฟอร์มนี้ (กด ✕ มุมขวาบน) แล้วเปิดใหม่จาก LINE · ข้อมูลที่กรอกเก็บไว้แล้ว", 1);
+    try { draftNow(); } catch (e) {}
+    return;
+  }
+  relogging = true; LS.set("ems_relaunch", Date.now());
+  try { draftNow(); } catch (e) {}
+  msg("กำลังต่ออายุการเชื่อมต่อ LINE... ข้อมูลที่กรอกเก็บไว้แล้ว", 1);
+  setTimeout(() => { location.href = "https://liff.line.me/" + LIFF_ID; }, 300);
 }
 function relogin() {
   if (relogging) return; relogging = true;
@@ -519,14 +647,14 @@ function relogin() {
   liff.login({redirectUri: location.origin + location.pathname});
 }
 async function sendList(body) {
-  await fetch(GAS_URL, {method: "POST", mode: "no-cors", headers: {"Content-Type": "text/plain"}, body: JSON.stringify(Object.assign({idToken: getTok()}, body))});
+  await fetch(GAS_URL, {method: "POST", mode: "no-cors", headers: {"Content-Type": "text/plain"}, body: JSON.stringify(Object.assign({}, authB() || {}, body))});
 }
 let pendingOps = 0, synced = false;
 function setSt(t, ok) { const e = $("syncst"); e.textContent = "สถานะซิงก์รายชื่อ: " + t; e.style.color = ok === true ? "var(--ok)" : ok === false ? "var(--red)" : "var(--mute)"; }
 async function diagnose() {
   setSt("กำลังตรวจสอบ... (อาจรอได้ถึง 10 วินาที)");
   let login = false;
-  try { login = !!(window.liff && liff.isLoggedIn && liff.isLoggedIn() && getTok()); } catch (e) {}
+  try { login = keyOk() || !!(window.liff && liff.isLoggedIn && liff.isLoggedIn() && getTok()); } catch (e) {}
   try {
     const d = await fetchLists();
     if (pendingOps === 0) applyLists(d);
@@ -1101,11 +1229,11 @@ async function smLoad() {
   const t = bkkNow(); smDays = [0, -1, -2].map(n => { const x = new Date(t); x.setDate(x.getDate() + n); return isoOf(x); });
   const from = smDays[2], to = smDays[0];
   $("smrange").textContent = `นับจากเวลารับแจ้งจากศูนย์ · ${thDay(from)} – ${thDay(to)} · กำลังโหลด...`; $("smbody").innerHTML = "";
-  const tok = getTok();
-  if (!tok) return smErr("ต้องเปิดจากลิงก์ LIFF ในแอป LINE (ยังไม่ได้เข้าสู่ระบบ)");
+  const q = authQ();
+  if (!q) return smErr("ยังไม่ได้ลงทะเบียนเครื่อง / เข้าสู่ระบบ LINE");
   try {
-    const r = await fetchJsonp(`action=cases&from=${from}&to=${to}&t=${encodeURIComponent(tok)}`, 25000);
-    if (!r.ok) return smErr(r.error === "unauthorized" ? "เข้าสู่ระบบ LINE หมดอายุ หรือ CHANNEL_ID ใน Code.gs ไม่ตรง\nปิดแล้วเปิดแอปใหม่ แล้วลองอีกครั้ง" : "เซิร์ฟเวอร์แจ้ง: " + r.error);
+    const r = await fetchJsonp(`action=cases&from=${from}&to=${to}&${q}`, 25000);
+    if (!r.ok) { if (r.error === "unauthorized") authBad(); return smErr(r.error === "unauthorized" ? "สิทธิ์เครื่องนี้ใช้ไม่ได้ (หมดอายุ/ถูกยกเลิก) หรือ CHANNEL_ID ใน Code.gs ไม่ตรง\nลองอีกครั้ง" : "เซิร์ฟเวอร์แจ้ง: " + r.error); }
     smCases = r.cases || []; smOpen = "";
     $("smrange").textContent = `นับจากเวลารับแจ้งจากศูนย์ · ${thDay(from)} – ${thDay(to)}` + (r.truncated ? ` · แสดง ${smCases.length} จาก ${r.total} เคส` : "");
     smRender();
@@ -1156,11 +1284,11 @@ function rcFromLocal() {
 async function rcLoad() {
   rcItems = rcFromLocal(); rcRender();
   const st = $("rcst"); st.style.color = "var(--mute)"; st.textContent = "กำลังโหลดเคสของทั้งทีมจาก Sheet...";
-  const tok = getTok();
-  if (!tok) { st.textContent = "ดึงเคสของทั้งทีมไม่ได้: ต้องเปิดจากลิงก์ LIFF ในแอป LINE" + (rcItems.length ? "\nเคสจากเครื่องนี้ด้านบนยังใช้ได้" : ""); return; }
+  const q = authQ();
+  if (!q) { st.textContent = "ดึงเคสของทั้งทีมไม่ได้: ยังไม่ได้ลงทะเบียนเครื่อง / เข้าสู่ระบบ LINE" + (rcItems.length ? "\nเคสจากเครื่องนี้ด้านบนยังใช้ได้" : ""); return; }
   try {
-    const r = await fetchJsonp(`action=recent&t=${encodeURIComponent(tok)}`, 20000);
-    if (!r.ok) { st.style.color = "var(--red)"; st.textContent = r.error === "unauthorized" ? "เข้าสู่ระบบ LINE หมดอายุ ปิดแล้วเปิดแอปใหม่" : "เซิร์ฟเวอร์แจ้ง: " + r.error; return; }
+    const r = await fetchJsonp(`action=recent&${q}`, 20000);
+    if (!r.ok) { st.style.color = "var(--red)"; if (r.error === "unauthorized") authBad(); st.textContent = r.error === "unauthorized" ? "สิทธิ์เครื่องนี้ใช้ไม่ได้ ลองอีกครั้ง" : "เซิร์ฟเวอร์แจ้ง: " + r.error; return; }
     const have = new Set(rcItems.map(c => c.op));
     rcItems = rcItems.concat((r.cases || []).filter(c => !have.has(c.op)).map(c => Object.assign(c, {at: c.at.slice(0, 16)}))).sort((a, b) => a.at < b.at ? 1 : -1);
     rcRender(); st.textContent = rcItems.length ? `ทั้งหมด ${rcItems.length} เคสใน 12 ชั่วโมงล่าสุด` : "ไม่มีเคสที่บันทึกใน 12 ชั่วโมงล่าสุด";
@@ -1170,10 +1298,10 @@ async function rcOpen(c) {
   const label = `เคส ${rcDay(c.at)} ${c.tc || c.at.slice(11, 16)} · ${c.local ? "📱 จากข้อมูลในเครื่องนี้" : "☁️ จากข้อมูลใน Sheet (เป็นข้อมูลล่าสุดใน Sheet)"}`;
   if (c.local) return showSummary(c.data, {label});
   const st = $("rcst"); st.style.color = "var(--mute)"; st.textContent = "กำลังดึงข้อมูลเคสจาก Sheet...";
-  const tok = getTok();
+  const q = authQ();
   try {
-    const r = await fetchJsonp(`action=case&op=${encodeURIComponent(c.op)}&t=${encodeURIComponent(tok)}`, 20000);
-    if (!r.ok) { st.style.color = "var(--red)"; st.textContent = r.error === "unauthorized" ? "เข้าสู่ระบบ LINE หมดอายุ ปิดแล้วเปิดแอปใหม่" : r.error === "expired" ? "เคสนี้เกิน 12 ชั่วโมงแล้ว" : r.error === "not found" ? "ไม่พบเคสนี้ใน Sheet (อาจถูกลบหรือย้าย)" : "เซิร์ฟเวอร์แจ้ง: " + r.error; return; }
+    const r = await fetchJsonp(`action=case&op=${encodeURIComponent(c.op)}&${q}`, 20000);
+    if (!r.ok) { st.style.color = "var(--red)"; if (r.error === "unauthorized") authBad(); st.textContent = r.error === "unauthorized" ? "สิทธิ์เครื่องนี้ใช้ไม่ได้ ลองอีกครั้ง" : r.error === "expired" ? "เคสนี้เกิน 12 ชั่วโมงแล้ว" : r.error === "not found" ? "ไม่พบเคสนี้ใน Sheet (อาจถูกลบหรือย้าย)" : "เซิร์ฟเวอร์แจ้ง: " + r.error; return; }
     st.textContent = ""; showSummary(r.data, {label});
   } catch (e) { st.style.color = "var(--red)"; st.textContent = "ดึงข้อมูลเคสไม่สำเร็จ ลองใหม่อีกครั้ง"; }
 }
@@ -1197,7 +1325,7 @@ $("rcclear").addEventListener("click", () => { if (confirm("ลบข้อม�
 LS.set(RK, recentLocal());   // ล้างรายการที่เกิน 12 ชม. ทุกครั้งที่เปิดแอป
 
 /* ===== สถานะการเชื่อมต่อ Sheet ===== */
-const EXPECT_MIN = 20;   // ฟอร์มรุ่นนี้ทำงานคู่กับ Code.gs Prototype 1.20 ขึ้นไป
+const EXPECT_MIN = 21;   // ฟอร์มรุ่นนี้ทำงานคู่กับ Code.gs Prototype 1.21 ขึ้นไป (กุญแจเครื่อง)
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 function fetchJsonp(q, ms) {
   return new Promise((resolve, reject) => {
@@ -1224,6 +1352,7 @@ function shReport(s) {
   tab("บันทึกเคส", s.raw, s.raw && s.raw.lastOp ? ` · เคสล่าสุด ${s.raw.lastOp}${s.raw.lastAt ? " (" + s.raw.lastAt + ")" : ""}` : "");
   tab("สรุปส่งศูนย์", s.sum);
   L.push(`• แท็บ ตั้งค่า: ${s.set && s.set.exists ? "มี" : "ยังไม่มี"}`);
+  if (s.dev) L.push(`• แท็บ อุปกรณ์: ${s.dev.exists ? s.dev.rows + " เครื่อง" : "ยังไม่มี (สร้างให้เองตอนลงทะเบียนเครื่องแรก)"}`);
   const mine = LS.get("ems_last_op", "");
   if (mine) { const r = (s.raw && s.raw.opRows) || [], m = (s.sum && s.sum.opRows) || []; L.push(r.length ? `• เคสล่าสุดจากเครื่องนี้ (${mine}): ✓ พบในแท็บบันทึกเคส แถว ${r.join(", ")}${m.length ? " · สรุปส่งศูนย์ แถว " + m.join(", ") : ""}` : `• เคสล่าสุดจากเครื่องนี้ (${mine}): ✗ ไม่พบในแท็บบันทึกเคส`); if (!r.length) warn.push("เคสล่าสุดจากเครื่องนี้ไม่อยู่ในแท็บบันทึกเคส"); }
   if (s.lastPing) L.push(`• ผลทดสอบบันทึกจริงล่าสุด: ${s.lastPing.ok ? "✓ สำเร็จ" : "✗ " + (s.lastPing.error || "ล้มเหลว")} (${s.lastPing.at}${s.lastPing.ms ? ", " + s.lastPing.ms + " ms" : ""})`);
@@ -1249,13 +1378,13 @@ async function shCheck() {
 async function shWrite() {
   if (!confirm("ทดสอบบันทึกจริง: ระบบจะเพิ่มแถวทดสอบ 1 แถวลงใน Sheet แล้วลบทิ้งทันที ดำเนินการต่อหรือไม่?")) return;
   setSh("กำลังทดสอบบันทึกจริง...", null);
-  const tok = getTok();
-  if (!tok) return setSh("✗ ยังไม่ได้เข้าสู่ระบบ LINE: ต้องเปิดจากลิงก์ LIFF ในแอป LINE (และ LIFF ID ในไฟล์ต้องถูกต้อง)", false);
+  const a = authB();
+  if (!a) return setSh("✗ ยังไม่ได้ลงทะเบียนเครื่อง / เข้าสู่ระบบ LINE", false);
   let prev = 0; try { const s0 = await fetchJsonp("action=status"); prev = (s0.lastPing && s0.lastPing.ts) || 0; } catch (e) { return shFail(); }
-  const body = JSON.stringify({idToken: tok, action: "ping_write"}); let res = null;
+  const body = JSON.stringify(Object.assign({action: "ping_write"}, a)); let res = null;
   try {
     const t = (await (await fetch(GAS_URL, {method: "POST", headers: {"Content-Type": "text/plain"}, body})).text()).trim();
-    if (t === "unauthorized") return setSh("✗ เข้าสู่ระบบ LINE หมดอายุ หรือ CHANNEL_ID ใน Code.gs ไม่ตรงกับช่อง LINE Login\nปิดแล้วเปิดแอปใหม่ แล้วลองอีกครั้ง", false);
+    if (t === "unauthorized") { authBad(); return setSh("✗ สิทธิ์เครื่องนี้ใช้ไม่ได้ / เข้าสู่ระบบ LINE หมดอายุ หรือ CHANNEL_ID ใน Code.gs ไม่ตรงกับช่อง LINE Login\nปิดแล้วเปิดแอปใหม่ แล้วลองอีกครั้ง", false); }
     if (t === "bad action") return setSh("✗ Code.gs ยังเป็นเวอร์ชันเก่า (ไม่มีฟังก์ชันทดสอบ) ให้ Deploy เวอร์ชันใหม่", false);
     try { const j = JSON.parse(t); if (j && j.ts) res = j; } catch (e) {}
   } catch (e) {
@@ -1302,9 +1431,9 @@ async function doSave(data) {
   $("save").disabled = true; msg("กำลังบันทึก...", 1);
   data.op_no = curOp = curOp || genOp();   // เลขเคสเดิม = เขียนทับเคสเดิมใน Sheet (ส่งซ้ำได้ ไม่เกิดแถวซ้ำ)
   const fail = t => { msg(t.split("\n")[0]); alert(t); $("save").disabled = false; saveDraft(); };
-  const tok = getTok();
-  if (!tok) return fail("ยังไม่ได้เข้าสู่ระบบ LINE (ต้องเปิดจากลิงก์ LIFF ในแอป LINE และ LIFF ID ในไฟล์ต้องถูกต้อง)\nข้อมูลที่กรอกยังอยู่ ลองปิดแล้วเปิดแอปใหม่ แล้วกดบันทึกอีกครั้ง");
-  const body = JSON.stringify({idToken: tok, data}); let res = "", confirmed = true;
+  const a = authB();
+  if (!a) return fail("ยังไม่ได้ลงทะเบียนเครื่อง / เข้าสู่ระบบ LINE\nข้อมูลที่กรอกยังอยู่ ลงทะเบียนแล้วกดบันทึกอีกครั้ง");
+  const body = JSON.stringify(Object.assign({data}, a)); let res = "", confirmed = true;
   try {
     const r = await fetch(GAS_URL, {method: "POST", headers: {"Content-Type": "text/plain"}, body});
     res = (await r.text()).trim();
@@ -1349,15 +1478,21 @@ function showGoLine() {
   if (ANDROID && !back) setTimeout(() => { location.href = AND_INTENT; }, 300);   // Android เด้งเข้า LINE เองได้ ถ้า Chrome บล็อกก็กดปุ่มแทน
 }
 liff.init({liffId: LIFF_ID}).then(async () => {
-  try { $("envtag").textContent = liff.isInClient() ? " · เปิดใน LINE" : " · เปิดในเบราว์เซอร์"; } catch (e) {}
-  if (MOBILE && !liff.isInClient()) return showGoLine();
-  if (!liff.isLoggedIn()) { try { draftNow(); } catch (e) {} return liff.login({redirectUri: location.origin + location.pathname}); }
-  liffReady = true;
-  if (!getTok()) return;   // นอก LINE และโทเคนหมดอายุ → relogin() ทำงานแล้ว
-  syncLists();
-}).catch(() => { if (MOBILE && !/\bLine\//i.test(navigator.userAgent)) return showGoLine(); msg("เชื่อมต่อ LINE ไม่ได้ / LIFF ID ยังไม่ถูกตั้งค่า"); setSt("ไม่ได้เชื่อมต่อ LINE (เปิดจากลิงก์ LIFF ในแอป LINE / เช็ก LIFF ID) จึงเพิ่ม/ลบรายชื่อไม่ได้", false); });
+  try { $("envtag").textContent = liff.isInClient() ? " · เปิดใน LINE" : " · เปิดนอก LINE"; } catch (e) {}
+  if (liff.isInClient()) { liffReady = true; keyBoot(); syncLists(); return; }   // ใน LINE: ล็อกอินอยู่แล้ว ออกกุญแจให้เอง
+  // นอก LINE (ไอคอนแอป / เบราว์เซอร์)
+  if (keyOk()) { liffReady = true; keyBoot(); syncLists(); return; }
+  if (liff.isLoggedIn() && peekTok()) { liffReady = true; await keyIssue(true); syncLists(); return; }   // เพิ่งล็อกอิน LINE กลับมา → แลกเป็นกุญแจ
+  showReg();
+}).catch(() => {
+  if (keyOk()) { keyBoot(); syncLists(); return; }
+  if (MOBILE && !/\bLine\//i.test(navigator.userAgent)) return showReg();
+  msg("เชื่อมต่อ LINE ไม่ได้ / LIFF ID ยังไม่ถูกตั้งค่า"); setSt("ไม่ได้เชื่อมต่อ LINE (เปิดจากลิงก์ LIFF ในแอป LINE / เช็ก LIFF ID) จึงเพิ่ม/ลบรายชื่อไม่ได้", false);
+});
+$("pairbtn").addEventListener("click", pairNew);
+keyRender();
 /* กลับมาเปิดแอปจากไอคอนหลังทิ้งไว้นาน → เช็กโทเคน */
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && liffReady && !inLine()) getTok(); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && liffReady && !keyOk()) getTok(); });
 </script>
 </body>
 </html>
