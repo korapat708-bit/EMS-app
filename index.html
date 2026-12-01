@@ -162,7 +162,7 @@ button{font:inherit;border-radius:10px;border:1.5px solid var(--line);background
 </style>
 </head>
 <body>
-<header><h1>แบบบันทึกการออกปฏิบัติการ</h1><p>ทีม EMS CHA-AM · Prototype 1.44 (ทดลองถ่ายบัตร)<span id="envtag"></span></p><p style="margin:8px 0 0"><button type="button" id="smopen" style="min-height:38px;padding:4px 14px;border-radius:999px;font-size:14px;font-weight:600;color:#a80b38;background:#fff;border-color:#fff">📊 สรุปเคส</button> <button type="button" id="rcopen" style="min-height:38px;padding:4px 14px;border-radius:999px;font-size:14px;font-weight:600;color:#a80b38;background:#fff;border-color:#fff">🖼 รูปสรุปเคสล่าสุด</button></p>
+<header><h1>แบบบันทึกการออกปฏิบัติการ</h1><p>ทีม EMS CHA-AM · Prototype 1.46 (ทดลองถ่ายบัตร)<span id="envtag"></span></p><p style="margin:8px 0 0"><button type="button" id="smopen" style="min-height:38px;padding:4px 14px;border-radius:999px;font-size:14px;font-weight:600;color:#a80b38;background:#fff;border-color:#fff">📊 สรุปเคส</button> <button type="button" id="rcopen" style="min-height:38px;padding:4px 14px;border-radius:999px;font-size:14px;font-weight:600;color:#a80b38;background:#fff;border-color:#fff">🖼 รูปสรุปเคสล่าสุด</button></p>
 <p id="hdst" style="margin:6px 0 0;font-size:13px;cursor:pointer;opacity:.95">Sheet: กำลังตรวจ... (แตะเพื่อดูรายละเอียด)</p></header>
 <div id="msg"></div>
 <div id="cfgwarn" style="display:none;background:#e5173f;color:#fff;padding:10px 14px;font-size:14px"></div>
@@ -302,7 +302,7 @@ button{font:inherit;border-radius:10px;border:1.5px solid var(--line);background
 <script>
 /* ============ ✏️ จุดที่ต้องแก้ (3 ที่) ============ */
 const LIFF_ID = "2012018268-3LN2vNKu";                              // 1) LIFF ID จาก LINE Developers
-const GAS_URL = "https://script.google.com/macros/s/AKfycbweIqTp23veg6Q7uXgEruZ8rhzN2IocghPQXjLx8XOUGCFPl1Z9RB6LWoBV2Dlx_sHr/exec";     // 2) Web app URL จาก Apps Script
+const GAS_URL = "https://script.google.com/macros/s/AKfycby8jhmsfz6YSSsvOicefWN5Xi23S4NIcD16LZQMJYr2RzWZqVTRDDGp1eniBJaVlsWx/exec";     // 2) Web app URL จาก Apps Script
 const UNIT    = "EMS CHA-AM";                                       // 3) ชื่อหน่วย
 /* ================================================= */
 
@@ -333,6 +333,21 @@ const MILES = TM.filter(x => x[2]).map(x => x[2]);
 
 /* ===== รายการที่เพิ่ม/ลดได้ (เก็บในเครื่องนี้) ===== */
 const esc = v => String(v == null ? "" : v).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/* BP: พิมพ์ตัวบน (SBP) ครบ 3 หลัก → เด้งไปช่องตัวล่าง (DBP) เอง
+   ตั้งไว้ต้นสคริปต์ (ไม่ขึ้นกับการเชื่อม LINE) · ฟังทั้ง input และ keyup เพราะคีย์บอร์ด Android บางรุ่นไม่ส่ง input ตามปกติ */
+const bpLen = {};
+function bpJump(e) {
+  const t = e.target; if (!t || !t.id || !/_bp_[sd]$/.test(t.id)) return;
+  const v = t.value.replace(/\D/g, "").slice(0, 3); if (v !== t.value) t.value = v;
+  const prev = bpLen[t.id] || 0; bpLen[t.id] = v.length;
+  if (/_bp_s$/.test(t.id) && v.length === 3 && prev < 3 && document.activeElement === t) {
+    const d = document.getElementById(t.id.replace(/_s$/, "_d"));
+    if (d) setTimeout(() => { d.focus(); try { d.setSelectionRange(0, d.value.length); } catch (x) {} }, 0);
+  }
+}
+document.addEventListener("input", bpJump, true);
+document.addEventListener("keyup", bpJump, true);
+document.addEventListener("focusin", e => { const t = e.target; if (t && t.id && /_bp_s$/.test(t.id)) bpLen[t.id] = t.value.length; }, true);
 const LS = {
   get: (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } },
   set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
@@ -427,7 +442,7 @@ ${f(n,"hn","HN")}
 <label for="p${n}_sym">อาการ</label><div class="sy" data-p="${n}" data-k="sym"></div><textarea id="p${n}_sym" rows="2" placeholder="แตะกลุ่มอาการด้านบน หรือพิมพ์เพิ่มเอง"></textarea><button type="button" class="es" data-k="sym">✏️ เพิ่ม/ลดกลุ่มอาการ</button>
 ${n === 1 ? `<div class="gpa" style="display:none"><label>GPA (มารดา)</label><div class="g3"><div><label for="p1_gpa_g">G</label><input id="p1_gpa_g" inputmode="numeric" maxlength="2"></div><div><label for="p1_gpa_p">P</label><input id="p1_gpa_p" inputmode="numeric" maxlength="2"></div><div><label for="p1_gpa_a">A</label><input id="p1_gpa_a" inputmode="numeric" maxlength="2"></div></div></div>` : ""}
 <label>V/S</label>
-<div class="fl" style="margin-bottom:8px"><input id="p${n}_bp_s" inputmode="numeric" placeholder="BP บน"><b>/</b><input id="p${n}_bp_d" inputmode="numeric" placeholder="BP ล่าง" style="flex:1;width:auto"></div>
+<div class="fl" style="margin-bottom:8px"><input id="p${n}_bp_s" inputmode="numeric" maxlength="3" placeholder="BP บน"><b>/</b><input id="p${n}_bp_d" inputmode="numeric" maxlength="3" placeholder="BP ล่าง" style="flex:1;width:auto"></div>
 <div class="g2">${f(n,"p","P",'inputmode="numeric"')}${f(n,"r","R",'inputmode="numeric"')}${f(n,"o2","O2sat",'inputmode="numeric"')}<div><label for="p${n}_dtx">DTX</label><input id="p${n}_dtx" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="mg/dL"><div class="dtxq" data-p="${n}" style="display:flex;gap:6px;margin-top:6px"><button type="button" class="dq" data-v="High">High</button><button type="button" class="dq" data-v="Low">Low</button></div></div>${f(n,"temp","Temp (°C)",'inputmode="decimal" placeholder="เช่น 37.5"')}</div>
 <label>GCS</label>
 <div class="g3"><div><label for="p${n}_gcs_e">E (1-4)</label><select id="p${n}_gcs_e">${op(1,4)}</select></div><div><label for="p${n}_gcs_v">V (1-5)</label><select id="p${n}_gcs_v">${op(1,5)}</select></div><div><label for="p${n}_gcs_m">M (1-6)</label><select id="p${n}_gcs_m">${op(1,6)}</select></div></div>
